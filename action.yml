@@ -1,0 +1,33 @@
+name: SkillCI static checks
+description: Check Skill manifests and summarize affected tasks without a model
+inputs:
+  base:
+    description: Base commit available in checkout
+    required: true
+  head:
+    description: Candidate commit available in checkout
+    required: true
+  root:
+    description: Skill root relative to checkout
+    default: '.'
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 24
+    - shell: bash
+      env:
+        BASE: ${{ inputs.base }}
+        HEAD: ${{ inputs.head }}
+        SKILLS: ${{ inputs.root }}
+      run: |
+        set -euo pipefail
+        npm ci --ignore-scripts --prefix "$GITHUB_ACTION_PATH" --no-audit --no-fund
+        node "$GITHUB_ACTION_PATH/src/check.ts" "$SKILLS" > /dev/null
+        node "$GITHUB_ACTION_PATH/src/cli.ts" diff --base "$BASE" --head "$HEAD" > "$RUNNER_TEMP/skillci-impact.json"
+        node --input-type=module -e '
+          import {readFileSync} from "node:fs"
+          const r=JSON.parse(readFileSync(process.env.RUNNER_TEMP+"/skillci-impact.json","utf8"))
+          console.log("## SkillCI\n\nAffected skills "+r.affected.length+" · fallback "+r.fallback)
+        ' >> "$GITHUB_STEP_SUMMARY"

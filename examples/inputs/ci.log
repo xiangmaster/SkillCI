@@ -1,0 +1,4 @@
+08:15 checkout ok
+08:16 compile ok
+08:19 unit-test FAILED exit=17
+08:20 publish cancelled exit=130

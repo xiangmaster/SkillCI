@@ -1,0 +1,51 @@
+name: SkillCI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npm run bench
+      - run: npm run skillci -- check
+      - name: Analyze changed skills
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          node src/cli.ts diff --base "$BASE" --head "$HEAD" > impact.json
+          node --input-type=module -e '
+            import {readFileSync} from "node:fs"
+            const r=JSON.parse(readFileSync("impact.json","utf8"))
+            console.log("## SkillCI · 变更分析\n\n受影响 Skill 数 "+r.affected.length+"，建议任务 "+r.selected.length+" / "+r.total+"，全量回退 "+r.fallback)
+          ' >> "$GITHUB_STEP_SUMMARY"
+      - run: npm run docker:build
+      - name: Test isolated OpenCode against local responses
+        run: npm run verify:docker
+      - name: Summarize fixture checks
+        if: always()
+        run: |
+          for run in .skillci/verify/*.json; do
+            if [ -f "$run" ]; then
+              node src/cli.ts report "$run" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done

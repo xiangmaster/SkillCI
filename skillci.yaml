@@ -1,0 +1,3 @@
+root: examples/triage
+timeoutSeconds: 120
+maxSteps: 8

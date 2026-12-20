@@ -1,0 +1,40 @@
+--- a/README.md
++++ b/README.md
+@@ -37,7 +37,7 @@
+ 
+ | Format | Files | Routing |
+ | --- | --- | --- |
+-| Skills (Claude & Copilot) | `**/SKILL.md` | description |
++| Skills (Claude, Copilot & OpenCode) | `**/SKILL.md` | description |
+ | Copilot instructions | `.github/copilot-instructions.md`, `**/*.instructions.md`, `AGENTS.md` | always / `applyTo` globs |
+ | Copilot custom agents | `**/*.agent.md`, `.github/agents/*.md` | description |
+ | Claude custom agents | `.claude/agents/*.md` | description |
+--- a/src/discover.js
++++ b/src/discover.js
+@@ -40,7 +40,7 @@
+     return;
+   }
+   for (const e of entries) {
+-    if (e.name.startsWith('.') && !['.github', '.claude', '.cursor', '.agents'].includes(e.name)) continue;
++    if (e.name.startsWith('.') && !['.github', '.claude', '.cursor', '.agents', '.opencode'].includes(e.name)) continue;
+     const full = path.join(dir, e.name);
+     if (e.isDirectory()) {
+       if (SKIP_DIRS.has(e.name)) continue;
+--- a/test/discover.test.js
++++ b/test/discover.test.js
+@@ -83,3 +83,15 @@
+     fs.rmSync(dir, { recursive: true, force: true });
+   }
+ });
++
++test('discovers OpenCode project skills while respecting exclusions and hidden folders', (t) => {
++  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'opencode-discover-'));
++  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
++  for (const name of ['.opencode', '.private']) {
++    const dir = path.join(root, name, 'skills', 'triage');
++    fs.mkdirSync(dir, { recursive: true });
++    fs.writeFileSync(path.join(dir, 'SKILL.md'), '---\nname: triage\ndescription: Analyze logs\n---\nRead logs.\n');
++  }
++  assert.deepEqual(discover(root).map(a => a.key), ['skill:triage']);
++  assert.deepEqual(discover(root, { exclude: ['.opencode/**'] }), []);
++});

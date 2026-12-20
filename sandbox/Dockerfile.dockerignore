@@ -1,0 +1,13 @@
+**
+!package.json
+!src/
+src/*
+!src/sdk.ts
+!src/tasks.ts
+!src/capture.ts
+!src/trace.ts
+!src/hook.mjs
+!sandbox/
+sandbox/*
+!sandbox/worker.mjs
+!sandbox/Dockerfile

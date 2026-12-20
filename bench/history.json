@@ -1,0 +1,4 @@
+[
+  {"kind":"addition","base":"733c8cd0095660a98cdaa5be910eb91011f8b75d","head":"e4a1f57fd9d8c22d2a345d498fe6fde306c6456e","names":["convert-excel-to-md","convert-pdf-to-md","convert-word-to-md"]},
+  {"kind":"spacing","base":"4670d47c22f9da99038ceb7039e4572c344a77c8","head":"78e0b5a91662a97b6355ab3921a8678ff032b7ac","names":["azure-role-selector"],"before":"identity(If no built-in role matches","after":"identity (If no built-in role matches"}
+]

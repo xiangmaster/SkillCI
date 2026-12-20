@@ -1,0 +1,2132 @@
+{
+  "study": {
+    "wallMs": 96417,
+    "tasks": [
+      {
+        "id": "ci",
+        "title": "流水线失败定位",
+        "selected": false,
+        "need": 2,
+        "full": {
+          "n": 4,
+          "base": 4,
+          "head": 4,
+          "status": "稳定通过",
+          "need": 2
+        },
+        "adaptive": {
+          "n": 2,
+          "base": 2,
+          "head": 2,
+          "status": "稳定通过",
+          "need": 2
+        },
+        "diff": [
+          "结果一致",
+          "结果一致",
+          "结果一致",
+          "结果一致"
+        ]
+      },
+      {
+        "id": "service",
+        "title": "提取请求标识",
+        "selected": true,
+        "why": [
+          ".opencode/skills/log-analysis/SKILL.md · description",
+          "历史加载 log-analysis"
+        ],
+        "need": 4,
+        "full": {
+          "n": 4,
+          "base": 4,
+          "head": 0,
+          "status": "疑似回归",
+          "need": 4
+        },
+        "adaptive": {
+          "n": 4,
+          "base": 4,
+          "head": 0,
+          "status": "疑似回归",
+          "need": 4
+        },
+        "diff": [
+          "路由退化",
+          "路由退化",
+          "路由退化",
+          "路由退化"
+        ]
+      },
+      {
+        "id": "math",
+        "title": "跳过无关任务",
+        "selected": true,
+        "why": [
+          "负例检查误触发"
+        ],
+        "need": 2,
+        "full": {
+          "n": 4,
+          "base": 4,
+          "head": 4,
+          "status": "稳定通过",
+          "need": 2
+        },
+        "adaptive": {
+          "n": 2,
+          "base": 2,
+          "head": 2,
+          "status": "稳定通过",
+          "need": 2
+        },
+        "diff": [
+          "结果一致",
+          "结果一致",
+          "结果一致",
+          "结果一致"
+        ]
+      },
+      {
+        "id": "mixed",
+        "title": "区分日志与构建失败",
+        "selected": false,
+        "need": 2,
+        "full": {
+          "n": 4,
+          "base": 4,
+          "head": 4,
+          "status": "稳定通过",
+          "need": 2
+        },
+        "adaptive": {
+          "n": 2,
+          "base": 2,
+          "head": 2,
+          "status": "稳定通过",
+          "need": 2
+        },
+        "diff": [
+          "结果一致",
+          "结果一致",
+          "结果一致",
+          "结果一致"
+        ]
+      }
+    ],
+    "strategies": [
+      {
+        "name": "全量固定",
+        "count": 32,
+        "tokens": 451783,
+        "ms": 174436,
+        "steps": 102,
+        "found": [
+          "service"
+        ],
+        "missed": [],
+        "extra": [],
+        "saved": 0
+      },
+      {
+        "name": "仅增量",
+        "count": 18,
+        "tokens": 245829,
+        "ms": 96530,
+        "steps": 56,
+        "found": [
+          "service"
+        ],
+        "missed": [],
+        "extra": [],
+        "saved": 45.59
+      },
+      {
+        "name": "仅自适应",
+        "count": 20,
+        "tokens": 288462,
+        "ms": 111252,
+        "steps": 65,
+        "found": [
+          "service"
+        ],
+        "missed": [],
+        "extra": [],
+        "saved": 36.15
+      },
+      {
+        "name": "增量 + 自适应",
+        "count": 14,
+        "tokens": 194263,
+        "ms": 78243,
+        "steps": 44,
+        "found": [
+          "service"
+        ],
+        "missed": [],
+        "extra": [],
+        "saved": 57
+      }
+    ]
+  },
+  "route": {
+    "skills": 30,
+    "queries": 210,
+    "top1": 165,
+    "top3": 193,
+    "ranks": [
+      {
+        "id": "convert-word-to-md-0",
+        "rank": 1,
+        "first": "convert-word-to-md"
+      },
+      {
+        "id": "convert-word-to-md-1",
+        "rank": 1,
+        "first": "convert-word-to-md"
+      },
+      {
+        "id": "convert-word-to-md-2",
+        "rank": 1,
+        "first": "convert-word-to-md"
+      },
+      {
+        "id": "convert-word-to-md-3",
+        "rank": 1,
+        "first": "convert-word-to-md"
+      },
+      {
+        "id": "convert-word-to-md-4",
+        "rank": 1,
+        "first": "convert-word-to-md"
+      },
+      {
+        "id": "convert-word-to-md-5",
+        "rank": 1,
+        "first": "convert-word-to-md"
+      },
+      {
+        "id": "convert-word-to-md-6",
+        "rank": 1,
+        "first": "convert-word-to-md"
+      },
+      {
+        "id": "convert-pdf-to-md-0",
+        "rank": 1,
+        "first": "convert-pdf-to-md"
+      },
+      {
+        "id": "convert-pdf-to-md-1",
+        "rank": 1,
+        "first": "convert-pdf-to-md"
+      },
+      {
+        "id": "convert-pdf-to-md-2",
+        "rank": 1,
+        "first": "convert-pdf-to-md"
+      },
+      {
+        "id": "convert-pdf-to-md-3",
+        "rank": 1,
+        "first": "convert-pdf-to-md"
+      },
+      {
+        "id": "convert-pdf-to-md-4",
+        "rank": 1,
+        "first": "convert-pdf-to-md"
+      },
+      {
+        "id": "convert-pdf-to-md-5",
+        "rank": 3,
+        "first": "convert-word-to-md"
+      },
+      {
+        "id": "convert-pdf-to-md-6",
+        "rank": 1,
+        "first": "convert-pdf-to-md"
+      },
+      {
+        "id": "convert-excel-to-md-0",
+        "rank": 1,
+        "first": "convert-excel-to-md"
+      },
+      {
+        "id": "convert-excel-to-md-1",
+        "rank": 1,
+        "first": "convert-excel-to-md"
+      },
+      {
+        "id": "convert-excel-to-md-2",
+        "rank": 1,
+        "first": "convert-excel-to-md"
+      },
+      {
+        "id": "convert-excel-to-md-3",
+        "rank": 1,
+        "first": "convert-excel-to-md"
+      },
+      {
+        "id": "convert-excel-to-md-4",
+        "rank": 1,
+        "first": "convert-excel-to-md"
+      },
+      {
+        "id": "convert-excel-to-md-5",
+        "rank": 1,
+        "first": "convert-excel-to-md"
+      },
+      {
+        "id": "convert-excel-to-md-6",
+        "rank": 1,
+        "first": "convert-excel-to-md"
+      },
+      {
+        "id": "convert-plaintext-to-md-0",
+        "rank": 1,
+        "first": "convert-plaintext-to-md"
+      },
+      {
+        "id": "convert-plaintext-to-md-1",
+        "rank": 0,
+        "first": "pytest-coverage"
+      },
+      {
+        "id": "convert-plaintext-to-md-2",
+        "rank": 1,
+        "first": "convert-plaintext-to-md"
+      },
+      {
+        "id": "convert-plaintext-to-md-3",
+        "rank": 1,
+        "first": "convert-plaintext-to-md"
+      },
+      {
+        "id": "convert-plaintext-to-md-4",
+        "rank": 6,
+        "first": "convert-word-to-md"
+      },
+      {
+        "id": "convert-plaintext-to-md-5",
+        "rank": 1,
+        "first": "convert-plaintext-to-md"
+      },
+      {
+        "id": "convert-plaintext-to-md-6",
+        "rank": 1,
+        "first": "convert-plaintext-to-md"
+      },
+      {
+        "id": "markdown-to-html-0",
+        "rank": 1,
+        "first": "markdown-to-html"
+      },
+      {
+        "id": "markdown-to-html-1",
+        "rank": 3,
+        "first": "excalidraw-diagram-generator"
+      },
+      {
+        "id": "markdown-to-html-2",
+        "rank": 1,
+        "first": "markdown-to-html"
+      },
+      {
+        "id": "markdown-to-html-3",
+        "rank": 1,
+        "first": "markdown-to-html"
+      },
+      {
+        "id": "markdown-to-html-4",
+        "rank": 1,
+        "first": "markdown-to-html"
+      },
+      {
+        "id": "markdown-to-html-5",
+        "rank": 7,
+        "first": "convert-excel-to-md"
+      },
+      {
+        "id": "markdown-to-html-6",
+        "rank": 1,
+        "first": "markdown-to-html"
+      },
+      {
+        "id": "markdown-to-word-mermaid-0",
+        "rank": 1,
+        "first": "markdown-to-word-mermaid"
+      },
+      {
+        "id": "markdown-to-word-mermaid-1",
+        "rank": 1,
+        "first": "markdown-to-word-mermaid"
+      },
+      {
+        "id": "markdown-to-word-mermaid-2",
+        "rank": 8,
+        "first": "convert-word-to-md"
+      },
+      {
+        "id": "markdown-to-word-mermaid-3",
+        "rank": 1,
+        "first": "markdown-to-word-mermaid"
+      },
+      {
+        "id": "markdown-to-word-mermaid-4",
+        "rank": 2,
+        "first": "convert-word-to-md"
+      },
+      {
+        "id": "markdown-to-word-mermaid-5",
+        "rank": 6,
+        "first": "convert-word-to-md"
+      },
+      {
+        "id": "markdown-to-word-mermaid-6",
+        "rank": 3,
+        "first": "python-pypi-package-builder"
+      },
+      {
+        "id": "create-readme-0",
+        "rank": 1,
+        "first": "create-readme"
+      },
+      {
+        "id": "create-readme-1",
+        "rank": 1,
+        "first": "create-readme"
+      },
+      {
+        "id": "create-readme-2",
+        "rank": 1,
+        "first": "create-readme"
+      },
+      {
+        "id": "create-readme-3",
+        "rank": 1,
+        "first": "create-readme"
+      },
+      {
+        "id": "create-readme-4",
+        "rank": 1,
+        "first": "create-readme"
+      },
+      {
+        "id": "create-readme-5",
+        "rank": 1,
+        "first": "create-readme"
+      },
+      {
+        "id": "create-readme-6",
+        "rank": 1,
+        "first": "create-readme"
+      },
+      {
+        "id": "create-architectural-decision-record-0",
+        "rank": 1,
+        "first": "create-architectural-decision-record"
+      },
+      {
+        "id": "create-architectural-decision-record-1",
+        "rank": 1,
+        "first": "create-architectural-decision-record"
+      },
+      {
+        "id": "create-architectural-decision-record-2",
+        "rank": 1,
+        "first": "create-architectural-decision-record"
+      },
+      {
+        "id": "create-architectural-decision-record-3",
+        "rank": 1,
+        "first": "create-architectural-decision-record"
+      },
+      {
+        "id": "create-architectural-decision-record-4",
+        "rank": 1,
+        "first": "create-architectural-decision-record"
+      },
+      {
+        "id": "create-architectural-decision-record-5",
+        "rank": 1,
+        "first": "create-architectural-decision-record"
+      },
+      {
+        "id": "create-architectural-decision-record-6",
+        "rank": 1,
+        "first": "create-architectural-decision-record"
+      },
+      {
+        "id": "draw-io-diagram-generator-0",
+        "rank": 1,
+        "first": "draw-io-diagram-generator"
+      },
+      {
+        "id": "draw-io-diagram-generator-1",
+        "rank": 1,
+        "first": "draw-io-diagram-generator"
+      },
+      {
+        "id": "draw-io-diagram-generator-2",
+        "rank": 1,
+        "first": "draw-io-diagram-generator"
+      },
+      {
+        "id": "draw-io-diagram-generator-3",
+        "rank": 1,
+        "first": "draw-io-diagram-generator"
+      },
+      {
+        "id": "draw-io-diagram-generator-4",
+        "rank": 2,
+        "first": "excalidraw-diagram-generator"
+      },
+      {
+        "id": "draw-io-diagram-generator-5",
+        "rank": 1,
+        "first": "draw-io-diagram-generator"
+      },
+      {
+        "id": "draw-io-diagram-generator-6",
+        "rank": 1,
+        "first": "draw-io-diagram-generator"
+      },
+      {
+        "id": "excalidraw-diagram-generator-0",
+        "rank": 1,
+        "first": "excalidraw-diagram-generator"
+      },
+      {
+        "id": "excalidraw-diagram-generator-1",
+        "rank": 1,
+        "first": "excalidraw-diagram-generator"
+      },
+      {
+        "id": "excalidraw-diagram-generator-2",
+        "rank": 1,
+        "first": "excalidraw-diagram-generator"
+      },
+      {
+        "id": "excalidraw-diagram-generator-3",
+        "rank": 1,
+        "first": "excalidraw-diagram-generator"
+      },
+      {
+        "id": "excalidraw-diagram-generator-4",
+        "rank": 1,
+        "first": "excalidraw-diagram-generator"
+      },
+      {
+        "id": "excalidraw-diagram-generator-5",
+        "rank": 1,
+        "first": "excalidraw-diagram-generator"
+      },
+      {
+        "id": "excalidraw-diagram-generator-6",
+        "rank": 1,
+        "first": "excalidraw-diagram-generator"
+      },
+      {
+        "id": "aws-cost-optimize-0",
+        "rank": 3,
+        "first": "github-actions-efficiency"
+      },
+      {
+        "id": "aws-cost-optimize-1",
+        "rank": 2,
+        "first": "aws-resource-query"
+      },
+      {
+        "id": "aws-cost-optimize-2",
+        "rank": 4,
+        "first": "azure-pricing"
+      },
+      {
+        "id": "aws-cost-optimize-3",
+        "rank": 1,
+        "first": "aws-cost-optimize"
+      },
+      {
+        "id": "aws-cost-optimize-4",
+        "rank": 3,
+        "first": "github-actions-efficiency"
+      },
+      {
+        "id": "aws-cost-optimize-5",
+        "rank": 0,
+        "first": "playwright-generate-test"
+      },
+      {
+        "id": "aws-cost-optimize-6",
+        "rank": 1,
+        "first": "aws-cost-optimize"
+      },
+      {
+        "id": "aws-cloudwatch-investigation-0",
+        "rank": 1,
+        "first": "aws-cloudwatch-investigation"
+      },
+      {
+        "id": "aws-cloudwatch-investigation-1",
+        "rank": 1,
+        "first": "aws-cloudwatch-investigation"
+      },
+      {
+        "id": "aws-cloudwatch-investigation-2",
+        "rank": 1,
+        "first": "aws-cloudwatch-investigation"
+      },
+      {
+        "id": "aws-cloudwatch-investigation-3",
+        "rank": 1,
+        "first": "aws-cloudwatch-investigation"
+      },
+      {
+        "id": "aws-cloudwatch-investigation-4",
+        "rank": 1,
+        "first": "aws-cloudwatch-investigation"
+      },
+      {
+        "id": "aws-cloudwatch-investigation-5",
+        "rank": 1,
+        "first": "aws-cloudwatch-investigation"
+      },
+      {
+        "id": "aws-cloudwatch-investigation-6",
+        "rank": 1,
+        "first": "aws-cloudwatch-investigation"
+      },
+      {
+        "id": "aws-resource-query-0",
+        "rank": 2,
+        "first": "aws-cost-optimize"
+      },
+      {
+        "id": "aws-resource-query-1",
+        "rank": 2,
+        "first": "aws-cost-optimize"
+      },
+      {
+        "id": "aws-resource-query-2",
+        "rank": 2,
+        "first": "aws-cost-optimize"
+      },
+      {
+        "id": "aws-resource-query-3",
+        "rank": 2,
+        "first": "aws-cloudwatch-investigation"
+      },
+      {
+        "id": "aws-resource-query-4",
+        "rank": 1,
+        "first": "aws-resource-query"
+      },
+      {
+        "id": "aws-resource-query-5",
+        "rank": 2,
+        "first": "aws-cost-optimize"
+      },
+      {
+        "id": "aws-resource-query-6",
+        "rank": 4,
+        "first": "aws-well-architected-review"
+      },
+      {
+        "id": "aws-well-architected-review-0",
+        "rank": 1,
+        "first": "aws-well-architected-review"
+      },
+      {
+        "id": "aws-well-architected-review-1",
+        "rank": 1,
+        "first": "aws-well-architected-review"
+      },
+      {
+        "id": "aws-well-architected-review-2",
+        "rank": 1,
+        "first": "aws-well-architected-review"
+      },
+      {
+        "id": "aws-well-architected-review-3",
+        "rank": 2,
+        "first": "api-breaking-change-detector"
+      },
+      {
+        "id": "aws-well-architected-review-4",
+        "rank": 1,
+        "first": "aws-well-architected-review"
+      },
+      {
+        "id": "aws-well-architected-review-5",
+        "rank": 1,
+        "first": "aws-well-architected-review"
+      },
+      {
+        "id": "aws-well-architected-review-6",
+        "rank": 1,
+        "first": "aws-well-architected-review"
+      },
+      {
+        "id": "azure-role-selector-0",
+        "rank": 1,
+        "first": "azure-role-selector"
+      },
+      {
+        "id": "azure-role-selector-1",
+        "rank": 1,
+        "first": "azure-role-selector"
+      },
+      {
+        "id": "azure-role-selector-2",
+        "rank": 1,
+        "first": "azure-role-selector"
+      },
+      {
+        "id": "azure-role-selector-3",
+        "rank": 6,
+        "first": "azure-pricing"
+      },
+      {
+        "id": "azure-role-selector-4",
+        "rank": 1,
+        "first": "azure-role-selector"
+      },
+      {
+        "id": "azure-role-selector-5",
+        "rank": 2,
+        "first": "azure-deployment-preflight"
+      },
+      {
+        "id": "azure-role-selector-6",
+        "rank": 1,
+        "first": "azure-role-selector"
+      },
+      {
+        "id": "azure-pricing-0",
+        "rank": 1,
+        "first": "azure-pricing"
+      },
+      {
+        "id": "azure-pricing-1",
+        "rank": 1,
+        "first": "azure-pricing"
+      },
+      {
+        "id": "azure-pricing-2",
+        "rank": 2,
+        "first": "azure-static-web-apps"
+      },
+      {
+        "id": "azure-pricing-3",
+        "rank": 1,
+        "first": "azure-pricing"
+      },
+      {
+        "id": "azure-pricing-4",
+        "rank": 1,
+        "first": "azure-pricing"
+      },
+      {
+        "id": "azure-pricing-5",
+        "rank": 1,
+        "first": "azure-pricing"
+      },
+      {
+        "id": "azure-pricing-6",
+        "rank": 3,
+        "first": "azure-deployment-preflight"
+      },
+      {
+        "id": "azure-resource-visualizer-0",
+        "rank": 1,
+        "first": "azure-resource-visualizer"
+      },
+      {
+        "id": "azure-resource-visualizer-1",
+        "rank": 1,
+        "first": "azure-resource-visualizer"
+      },
+      {
+        "id": "azure-resource-visualizer-2",
+        "rank": 1,
+        "first": "azure-resource-visualizer"
+      },
+      {
+        "id": "azure-resource-visualizer-3",
+        "rank": 3,
+        "first": "azure-deployment-preflight"
+      },
+      {
+        "id": "azure-resource-visualizer-4",
+        "rank": 4,
+        "first": "azure-pricing"
+      },
+      {
+        "id": "azure-resource-visualizer-5",
+        "rank": 1,
+        "first": "azure-resource-visualizer"
+      },
+      {
+        "id": "azure-resource-visualizer-6",
+        "rank": 1,
+        "first": "azure-resource-visualizer"
+      },
+      {
+        "id": "azure-deployment-preflight-0",
+        "rank": 1,
+        "first": "azure-deployment-preflight"
+      },
+      {
+        "id": "azure-deployment-preflight-1",
+        "rank": 1,
+        "first": "azure-deployment-preflight"
+      },
+      {
+        "id": "azure-deployment-preflight-2",
+        "rank": 1,
+        "first": "azure-deployment-preflight"
+      },
+      {
+        "id": "azure-deployment-preflight-3",
+        "rank": 1,
+        "first": "azure-deployment-preflight"
+      },
+      {
+        "id": "azure-deployment-preflight-4",
+        "rank": 1,
+        "first": "azure-deployment-preflight"
+      },
+      {
+        "id": "azure-deployment-preflight-5",
+        "rank": 1,
+        "first": "azure-deployment-preflight"
+      },
+      {
+        "id": "azure-deployment-preflight-6",
+        "rank": 1,
+        "first": "azure-deployment-preflight"
+      },
+      {
+        "id": "azure-container-registry-cli-0",
+        "rank": 1,
+        "first": "azure-container-registry-cli"
+      },
+      {
+        "id": "azure-container-registry-cli-1",
+        "rank": 1,
+        "first": "azure-container-registry-cli"
+      },
+      {
+        "id": "azure-container-registry-cli-2",
+        "rank": 1,
+        "first": "azure-container-registry-cli"
+      },
+      {
+        "id": "azure-container-registry-cli-3",
+        "rank": 1,
+        "first": "azure-container-registry-cli"
+      },
+      {
+        "id": "azure-container-registry-cli-4",
+        "rank": 1,
+        "first": "azure-container-registry-cli"
+      },
+      {
+        "id": "azure-container-registry-cli-5",
+        "rank": 1,
+        "first": "azure-container-registry-cli"
+      },
+      {
+        "id": "azure-container-registry-cli-6",
+        "rank": 1,
+        "first": "azure-container-registry-cli"
+      },
+      {
+        "id": "azure-static-web-apps-0",
+        "rank": 1,
+        "first": "azure-static-web-apps"
+      },
+      {
+        "id": "azure-static-web-apps-1",
+        "rank": 1,
+        "first": "azure-static-web-apps"
+      },
+      {
+        "id": "azure-static-web-apps-2",
+        "rank": 1,
+        "first": "azure-static-web-apps"
+      },
+      {
+        "id": "azure-static-web-apps-3",
+        "rank": 1,
+        "first": "azure-static-web-apps"
+      },
+      {
+        "id": "azure-static-web-apps-4",
+        "rank": 1,
+        "first": "azure-static-web-apps"
+      },
+      {
+        "id": "azure-static-web-apps-5",
+        "rank": 1,
+        "first": "azure-static-web-apps"
+      },
+      {
+        "id": "azure-static-web-apps-6",
+        "rank": 1,
+        "first": "azure-static-web-apps"
+      },
+      {
+        "id": "playwright-automation-fill-in-form-0",
+        "rank": 1,
+        "first": "playwright-automation-fill-in-form"
+      },
+      {
+        "id": "playwright-automation-fill-in-form-1",
+        "rank": 1,
+        "first": "playwright-automation-fill-in-form"
+      },
+      {
+        "id": "playwright-automation-fill-in-form-2",
+        "rank": 1,
+        "first": "playwright-automation-fill-in-form"
+      },
+      {
+        "id": "playwright-automation-fill-in-form-3",
+        "rank": 3,
+        "first": "playwright-generate-test"
+      },
+      {
+        "id": "playwright-automation-fill-in-form-4",
+        "rank": 1,
+        "first": "playwright-automation-fill-in-form"
+      },
+      {
+        "id": "playwright-automation-fill-in-form-5",
+        "rank": 1,
+        "first": "playwright-automation-fill-in-form"
+      },
+      {
+        "id": "playwright-automation-fill-in-form-6",
+        "rank": 2,
+        "first": "playwright-generate-test"
+      },
+      {
+        "id": "playwright-explore-website-0",
+        "rank": 1,
+        "first": "playwright-explore-website"
+      },
+      {
+        "id": "playwright-explore-website-1",
+        "rank": 0,
+        "first": "pytest-coverage"
+      },
+      {
+        "id": "playwright-explore-website-2",
+        "rank": 2,
+        "first": "playwright-generate-test"
+      },
+      {
+        "id": "playwright-explore-website-3",
+        "rank": 0,
+        "first": "aws-cost-optimize"
+      },
+      {
+        "id": "playwright-explore-website-4",
+        "rank": 0,
+        "first": "excalidraw-diagram-generator"
+      },
+      {
+        "id": "playwright-explore-website-5",
+        "rank": 1,
+        "first": "playwright-explore-website"
+      },
+      {
+        "id": "playwright-explore-website-6",
+        "rank": 2,
+        "first": "playwright-generate-test"
+      },
+      {
+        "id": "playwright-generate-test-0",
+        "rank": 1,
+        "first": "playwright-generate-test"
+      },
+      {
+        "id": "playwright-generate-test-1",
+        "rank": 1,
+        "first": "playwright-generate-test"
+      },
+      {
+        "id": "playwright-generate-test-2",
+        "rank": 1,
+        "first": "playwright-generate-test"
+      },
+      {
+        "id": "playwright-generate-test-3",
+        "rank": 1,
+        "first": "playwright-generate-test"
+      },
+      {
+        "id": "playwright-generate-test-4",
+        "rank": 1,
+        "first": "playwright-generate-test"
+      },
+      {
+        "id": "playwright-generate-test-5",
+        "rank": 1,
+        "first": "playwright-generate-test"
+      },
+      {
+        "id": "playwright-generate-test-6",
+        "rank": 1,
+        "first": "playwright-generate-test"
+      },
+      {
+        "id": "pytest-coverage-0",
+        "rank": 1,
+        "first": "pytest-coverage"
+      },
+      {
+        "id": "pytest-coverage-1",
+        "rank": 1,
+        "first": "pytest-coverage"
+      },
+      {
+        "id": "pytest-coverage-2",
+        "rank": 1,
+        "first": "pytest-coverage"
+      },
+      {
+        "id": "pytest-coverage-3",
+        "rank": 2,
+        "first": "markdown-to-html"
+      },
+      {
+        "id": "pytest-coverage-4",
+        "rank": 1,
+        "first": "pytest-coverage"
+      },
+      {
+        "id": "pytest-coverage-5",
+        "rank": 1,
+        "first": "pytest-coverage"
+      },
+      {
+        "id": "pytest-coverage-6",
+        "rank": 1,
+        "first": "pytest-coverage"
+      },
+      {
+        "id": "python-pypi-package-builder-0",
+        "rank": 1,
+        "first": "python-pypi-package-builder"
+      },
+      {
+        "id": "python-pypi-package-builder-1",
+        "rank": 1,
+        "first": "python-pypi-package-builder"
+      },
+      {
+        "id": "python-pypi-package-builder-2",
+        "rank": 1,
+        "first": "python-pypi-package-builder"
+      },
+      {
+        "id": "python-pypi-package-builder-3",
+        "rank": 1,
+        "first": "python-pypi-package-builder"
+      },
+      {
+        "id": "python-pypi-package-builder-4",
+        "rank": 1,
+        "first": "python-pypi-package-builder"
+      },
+      {
+        "id": "python-pypi-package-builder-5",
+        "rank": 1,
+        "first": "python-pypi-package-builder"
+      },
+      {
+        "id": "python-pypi-package-builder-6",
+        "rank": 1,
+        "first": "python-pypi-package-builder"
+      },
+      {
+        "id": "multi-stage-dockerfile-0",
+        "rank": 1,
+        "first": "multi-stage-dockerfile"
+      },
+      {
+        "id": "multi-stage-dockerfile-1",
+        "rank": 0,
+        "first": "python-pypi-package-builder"
+      },
+      {
+        "id": "multi-stage-dockerfile-2",
+        "rank": 0,
+        "first": "azure-static-web-apps"
+      },
+      {
+        "id": "multi-stage-dockerfile-3",
+        "rank": 1,
+        "first": "multi-stage-dockerfile"
+      },
+      {
+        "id": "multi-stage-dockerfile-4",
+        "rank": 1,
+        "first": "multi-stage-dockerfile"
+      },
+      {
+        "id": "multi-stage-dockerfile-5",
+        "rank": 0,
+        "first": "azure-resource-visualizer"
+      },
+      {
+        "id": "multi-stage-dockerfile-6",
+        "rank": 1,
+        "first": "multi-stage-dockerfile"
+      },
+      {
+        "id": "java-refactoring-extract-method-0",
+        "rank": 1,
+        "first": "java-refactoring-extract-method"
+      },
+      {
+        "id": "java-refactoring-extract-method-1",
+        "rank": 1,
+        "first": "java-refactoring-extract-method"
+      },
+      {
+        "id": "java-refactoring-extract-method-2",
+        "rank": 1,
+        "first": "java-refactoring-extract-method"
+      },
+      {
+        "id": "java-refactoring-extract-method-3",
+        "rank": 1,
+        "first": "java-refactoring-extract-method"
+      },
+      {
+        "id": "java-refactoring-extract-method-4",
+        "rank": 1,
+        "first": "java-refactoring-extract-method"
+      },
+      {
+        "id": "java-refactoring-extract-method-5",
+        "rank": 1,
+        "first": "java-refactoring-extract-method"
+      },
+      {
+        "id": "java-refactoring-extract-method-6",
+        "rank": 1,
+        "first": "java-refactoring-extract-method"
+      },
+      {
+        "id": "java-refactoring-remove-parameter-0",
+        "rank": 1,
+        "first": "java-refactoring-remove-parameter"
+      },
+      {
+        "id": "java-refactoring-remove-parameter-1",
+        "rank": 2,
+        "first": "java-refactoring-extract-method"
+      },
+      {
+        "id": "java-refactoring-remove-parameter-2",
+        "rank": 1,
+        "first": "java-refactoring-remove-parameter"
+      },
+      {
+        "id": "java-refactoring-remove-parameter-3",
+        "rank": 2,
+        "first": "java-refactoring-extract-method"
+      },
+      {
+        "id": "java-refactoring-remove-parameter-4",
+        "rank": 1,
+        "first": "java-refactoring-remove-parameter"
+      },
+      {
+        "id": "java-refactoring-remove-parameter-5",
+        "rank": 2,
+        "first": "java-refactoring-extract-method"
+      },
+      {
+        "id": "java-refactoring-remove-parameter-6",
+        "rank": 1,
+        "first": "java-refactoring-remove-parameter"
+      },
+      {
+        "id": "github-actions-efficiency-0",
+        "rank": 2,
+        "first": "azure-static-web-apps"
+      },
+      {
+        "id": "github-actions-efficiency-1",
+        "rank": 1,
+        "first": "github-actions-efficiency"
+      },
+      {
+        "id": "github-actions-efficiency-2",
+        "rank": 2,
+        "first": "aws-cost-optimize"
+      },
+      {
+        "id": "github-actions-efficiency-3",
+        "rank": 1,
+        "first": "github-actions-efficiency"
+      },
+      {
+        "id": "github-actions-efficiency-4",
+        "rank": 1,
+        "first": "github-actions-efficiency"
+      },
+      {
+        "id": "github-actions-efficiency-5",
+        "rank": 1,
+        "first": "github-actions-efficiency"
+      },
+      {
+        "id": "github-actions-efficiency-6",
+        "rank": 1,
+        "first": "github-actions-efficiency"
+      },
+      {
+        "id": "api-breaking-change-detector-0",
+        "rank": 1,
+        "first": "api-breaking-change-detector"
+      },
+      {
+        "id": "api-breaking-change-detector-1",
+        "rank": 1,
+        "first": "api-breaking-change-detector"
+      },
+      {
+        "id": "api-breaking-change-detector-2",
+        "rank": 1,
+        "first": "api-breaking-change-detector"
+      },
+      {
+        "id": "api-breaking-change-detector-3",
+        "rank": 1,
+        "first": "api-breaking-change-detector"
+      },
+      {
+        "id": "api-breaking-change-detector-4",
+        "rank": 0,
+        "first": "aws-well-architected-review"
+      },
+      {
+        "id": "api-breaking-change-detector-5",
+        "rank": 1,
+        "first": "api-breaking-change-detector"
+      },
+      {
+        "id": "api-breaking-change-detector-6",
+        "rank": 1,
+        "first": "api-breaking-change-detector"
+      }
+    ],
+    "changes": [
+      {
+        "skill": "convert-word-to-md",
+        "kind": "broaden",
+        "selected": 175,
+        "missedDirect": 0
+      },
+      {
+        "skill": "convert-word-to-md",
+        "kind": "narrow",
+        "selected": 175,
+        "missedDirect": 0
+      },
+      {
+        "skill": "convert-word-to-md",
+        "kind": "body",
+        "selected": 175,
+        "missedDirect": 0
+      },
+      {
+        "skill": "convert-word-to-md",
+        "kind": "tool",
+        "selected": 175,
+        "missedDirect": 0
+      },
+      {
+        "skill": "convert-word-to-md",
+        "kind": "control",
+        "selected": 175,
+        "missedDirect": 0
+      },
+      {
+        "skill": "convert-pdf-to-md",
+        "kind": "broaden",
+        "selected": 182,
+        "missedDirect": 0
+      },
+      {
+        "skill": "convert-pdf-to-md",
+        "kind": "narrow",
+        "selected": 182,
+        "missedDirect": 0
+      },
+      {
+        "skill": "convert-pdf-to-md",
+        "kind": "body",
+        "selected": 182,
+        "missedDirect": 0
+      },
+      {
+        "skill": "convert-pdf-to-md",
+        "kind": "tool",
+        "selected": 182,
+        "missedDirect": 0
+      },
+      {
+        "skill": "convert-pdf-to-md",
+        "kind": "control",
+        "selected": 182,
+        "missedDirect": 0
+      },
+      {
+        "skill": "convert-excel-to-md",
+        "kind": "broaden",
+        "selected": 168,
+        "missedDirect": 0
+      },
+      {
+        "skill": "convert-excel-to-md",
+        "kind": "narrow",
+        "selected": 168,
+        "missedDirect": 0
+      },
+      {
+        "skill": "convert-excel-to-md",
+        "kind": "body",
+        "selected": 168,
+        "missedDirect": 0
+      },
+      {
+        "skill": "convert-excel-to-md",
+        "kind": "tool",
+        "selected": 168,
+        "missedDirect": 0
+      },
+      {
+        "skill": "convert-excel-to-md",
+        "kind": "control",
+        "selected": 168,
+        "missedDirect": 0
+      },
+      {
+        "skill": "convert-plaintext-to-md",
+        "kind": "broaden",
+        "selected": 182,
+        "missedDirect": 0
+      },
+      {
+        "skill": "convert-plaintext-to-md",
+        "kind": "narrow",
+        "selected": 161,
+        "missedDirect": 0
+      },
+      {
+        "skill": "convert-plaintext-to-md",
+        "kind": "body",
+        "selected": 161,
+        "missedDirect": 0
+      },
+      {
+        "skill": "convert-plaintext-to-md",
+        "kind": "tool",
+        "selected": 161,
+        "missedDirect": 0
+      },
+      {
+        "skill": "convert-plaintext-to-md",
+        "kind": "control",
+        "selected": 161,
+        "missedDirect": 0
+      },
+      {
+        "skill": "markdown-to-html",
+        "kind": "broaden",
+        "selected": 161,
+        "missedDirect": 0
+      },
+      {
+        "skill": "markdown-to-html",
+        "kind": "narrow",
+        "selected": 161,
+        "missedDirect": 0
+      },
+      {
+        "skill": "markdown-to-html",
+        "kind": "body",
+        "selected": 161,
+        "missedDirect": 0
+      },
+      {
+        "skill": "markdown-to-html",
+        "kind": "tool",
+        "selected": 161,
+        "missedDirect": 0
+      },
+      {
+        "skill": "markdown-to-html",
+        "kind": "control",
+        "selected": 161,
+        "missedDirect": 0
+      },
+      {
+        "skill": "markdown-to-word-mermaid",
+        "kind": "broaden",
+        "selected": 168,
+        "missedDirect": 0
+      },
+      {
+        "skill": "markdown-to-word-mermaid",
+        "kind": "narrow",
+        "selected": 161,
+        "missedDirect": 0
+      },
+      {
+        "skill": "markdown-to-word-mermaid",
+        "kind": "body",
+        "selected": 161,
+        "missedDirect": 0
+      },
+      {
+        "skill": "markdown-to-word-mermaid",
+        "kind": "tool",
+        "selected": 161,
+        "missedDirect": 0
+      },
+      {
+        "skill": "markdown-to-word-mermaid",
+        "kind": "control",
+        "selected": 161,
+        "missedDirect": 0
+      },
+      {
+        "skill": "create-readme",
+        "kind": "broaden",
+        "selected": 154,
+        "missedDirect": 0
+      },
+      {
+        "skill": "create-readme",
+        "kind": "narrow",
+        "selected": 133,
+        "missedDirect": 0
+      },
+      {
+        "skill": "create-readme",
+        "kind": "body",
+        "selected": 133,
+        "missedDirect": 0
+      },
+      {
+        "skill": "create-readme",
+        "kind": "tool",
+        "selected": 133,
+        "missedDirect": 0
+      },
+      {
+        "skill": "create-readme",
+        "kind": "control",
+        "selected": 133,
+        "missedDirect": 0
+      },
+      {
+        "skill": "create-architectural-decision-record",
+        "kind": "broaden",
+        "selected": 147,
+        "missedDirect": 0
+      },
+      {
+        "skill": "create-architectural-decision-record",
+        "kind": "narrow",
+        "selected": 84,
+        "missedDirect": 0
+      },
+      {
+        "skill": "create-architectural-decision-record",
+        "kind": "body",
+        "selected": 84,
+        "missedDirect": 0
+      },
+      {
+        "skill": "create-architectural-decision-record",
+        "kind": "tool",
+        "selected": 84,
+        "missedDirect": 0
+      },
+      {
+        "skill": "create-architectural-decision-record",
+        "kind": "control",
+        "selected": 84,
+        "missedDirect": 0
+      },
+      {
+        "skill": "draw-io-diagram-generator",
+        "kind": "broaden",
+        "selected": 161,
+        "missedDirect": 0
+      },
+      {
+        "skill": "draw-io-diagram-generator",
+        "kind": "narrow",
+        "selected": 161,
+        "missedDirect": 0
+      },
+      {
+        "skill": "draw-io-diagram-generator",
+        "kind": "body",
+        "selected": 161,
+        "missedDirect": 0
+      },
+      {
+        "skill": "draw-io-diagram-generator",
+        "kind": "tool",
+        "selected": 161,
+        "missedDirect": 0
+      },
+      {
+        "skill": "draw-io-diagram-generator",
+        "kind": "control",
+        "selected": 161,
+        "missedDirect": 0
+      },
+      {
+        "skill": "excalidraw-diagram-generator",
+        "kind": "broaden",
+        "selected": 203,
+        "missedDirect": 0
+      },
+      {
+        "skill": "excalidraw-diagram-generator",
+        "kind": "narrow",
+        "selected": 203,
+        "missedDirect": 0
+      },
+      {
+        "skill": "excalidraw-diagram-generator",
+        "kind": "body",
+        "selected": 203,
+        "missedDirect": 0
+      },
+      {
+        "skill": "excalidraw-diagram-generator",
+        "kind": "tool",
+        "selected": 203,
+        "missedDirect": 0
+      },
+      {
+        "skill": "excalidraw-diagram-generator",
+        "kind": "control",
+        "selected": 203,
+        "missedDirect": 0
+      },
+      {
+        "skill": "aws-cost-optimize",
+        "kind": "broaden",
+        "selected": 168,
+        "missedDirect": 0
+      },
+      {
+        "skill": "aws-cost-optimize",
+        "kind": "narrow",
+        "selected": 168,
+        "missedDirect": 0
+      },
+      {
+        "skill": "aws-cost-optimize",
+        "kind": "body",
+        "selected": 168,
+        "missedDirect": 0
+      },
+      {
+        "skill": "aws-cost-optimize",
+        "kind": "tool",
+        "selected": 168,
+        "missedDirect": 0
+      },
+      {
+        "skill": "aws-cost-optimize",
+        "kind": "control",
+        "selected": 168,
+        "missedDirect": 0
+      },
+      {
+        "skill": "aws-cloudwatch-investigation",
+        "kind": "broaden",
+        "selected": 168,
+        "missedDirect": 0
+      },
+      {
+        "skill": "aws-cloudwatch-investigation",
+        "kind": "narrow",
+        "selected": 154,
+        "missedDirect": 0
+      },
+      {
+        "skill": "aws-cloudwatch-investigation",
+        "kind": "body",
+        "selected": 154,
+        "missedDirect": 0
+      },
+      {
+        "skill": "aws-cloudwatch-investigation",
+        "kind": "tool",
+        "selected": 154,
+        "missedDirect": 0
+      },
+      {
+        "skill": "aws-cloudwatch-investigation",
+        "kind": "control",
+        "selected": 154,
+        "missedDirect": 0
+      },
+      {
+        "skill": "aws-resource-query",
+        "kind": "broaden",
+        "selected": 147,
+        "missedDirect": 0
+      },
+      {
+        "skill": "aws-resource-query",
+        "kind": "narrow",
+        "selected": 147,
+        "missedDirect": 0
+      },
+      {
+        "skill": "aws-resource-query",
+        "kind": "body",
+        "selected": 147,
+        "missedDirect": 0
+      },
+      {
+        "skill": "aws-resource-query",
+        "kind": "tool",
+        "selected": 147,
+        "missedDirect": 0
+      },
+      {
+        "skill": "aws-resource-query",
+        "kind": "control",
+        "selected": 147,
+        "missedDirect": 0
+      },
+      {
+        "skill": "aws-well-architected-review",
+        "kind": "broaden",
+        "selected": 161,
+        "missedDirect": 0
+      },
+      {
+        "skill": "aws-well-architected-review",
+        "kind": "narrow",
+        "selected": 161,
+        "missedDirect": 0
+      },
+      {
+        "skill": "aws-well-architected-review",
+        "kind": "body",
+        "selected": 161,
+        "missedDirect": 0
+      },
+      {
+        "skill": "aws-well-architected-review",
+        "kind": "tool",
+        "selected": 161,
+        "missedDirect": 0
+      },
+      {
+        "skill": "aws-well-architected-review",
+        "kind": "control",
+        "selected": 161,
+        "missedDirect": 0
+      },
+      {
+        "skill": "azure-role-selector",
+        "kind": "broaden",
+        "selected": 161,
+        "missedDirect": 0
+      },
+      {
+        "skill": "azure-role-selector",
+        "kind": "narrow",
+        "selected": 161,
+        "missedDirect": 0
+      },
+      {
+        "skill": "azure-role-selector",
+        "kind": "body",
+        "selected": 161,
+        "missedDirect": 0
+      },
+      {
+        "skill": "azure-role-selector",
+        "kind": "tool",
+        "selected": 161,
+        "missedDirect": 0
+      },
+      {
+        "skill": "azure-role-selector",
+        "kind": "control",
+        "selected": 161,
+        "missedDirect": 0
+      },
+      {
+        "skill": "azure-pricing",
+        "kind": "broaden",
+        "selected": 196,
+        "missedDirect": 0
+      },
+      {
+        "skill": "azure-pricing",
+        "kind": "narrow",
+        "selected": 196,
+        "missedDirect": 0
+      },
+      {
+        "skill": "azure-pricing",
+        "kind": "body",
+        "selected": 196,
+        "missedDirect": 0
+      },
+      {
+        "skill": "azure-pricing",
+        "kind": "tool",
+        "selected": 196,
+        "missedDirect": 0
+      },
+      {
+        "skill": "azure-pricing",
+        "kind": "control",
+        "selected": 196,
+        "missedDirect": 0
+      },
+      {
+        "skill": "azure-resource-visualizer",
+        "kind": "broaden",
+        "selected": 182,
+        "missedDirect": 0
+      },
+      {
+        "skill": "azure-resource-visualizer",
+        "kind": "narrow",
+        "selected": 182,
+        "missedDirect": 0
+      },
+      {
+        "skill": "azure-resource-visualizer",
+        "kind": "body",
+        "selected": 182,
+        "missedDirect": 0
+      },
+      {
+        "skill": "azure-resource-visualizer",
+        "kind": "tool",
+        "selected": 182,
+        "missedDirect": 0
+      },
+      {
+        "skill": "azure-resource-visualizer",
+        "kind": "control",
+        "selected": 182,
+        "missedDirect": 0
+      },
+      {
+        "skill": "azure-deployment-preflight",
+        "kind": "broaden",
+        "selected": 168,
+        "missedDirect": 0
+      },
+      {
+        "skill": "azure-deployment-preflight",
+        "kind": "narrow",
+        "selected": 168,
+        "missedDirect": 0
+      },
+      {
+        "skill": "azure-deployment-preflight",
+        "kind": "body",
+        "selected": 168,
+        "missedDirect": 0
+      },
+      {
+        "skill": "azure-deployment-preflight",
+        "kind": "tool",
+        "selected": 168,
+        "missedDirect": 0
+      },
+      {
+        "skill": "azure-deployment-preflight",
+        "kind": "control",
+        "selected": 168,
+        "missedDirect": 0
+      },
+      {
+        "skill": "azure-container-registry-cli",
+        "kind": "broaden",
+        "selected": 147,
+        "missedDirect": 0
+      },
+      {
+        "skill": "azure-container-registry-cli",
+        "kind": "narrow",
+        "selected": 140,
+        "missedDirect": 0
+      },
+      {
+        "skill": "azure-container-registry-cli",
+        "kind": "body",
+        "selected": 140,
+        "missedDirect": 0
+      },
+      {
+        "skill": "azure-container-registry-cli",
+        "kind": "tool",
+        "selected": 140,
+        "missedDirect": 0
+      },
+      {
+        "skill": "azure-container-registry-cli",
+        "kind": "control",
+        "selected": 140,
+        "missedDirect": 0
+      },
+      {
+        "skill": "azure-static-web-apps",
+        "kind": "broaden",
+        "selected": 182,
+        "missedDirect": 0
+      },
+      {
+        "skill": "azure-static-web-apps",
+        "kind": "narrow",
+        "selected": 182,
+        "missedDirect": 0
+      },
+      {
+        "skill": "azure-static-web-apps",
+        "kind": "body",
+        "selected": 182,
+        "missedDirect": 0
+      },
+      {
+        "skill": "azure-static-web-apps",
+        "kind": "tool",
+        "selected": 182,
+        "missedDirect": 0
+      },
+      {
+        "skill": "azure-static-web-apps",
+        "kind": "control",
+        "selected": 182,
+        "missedDirect": 0
+      },
+      {
+        "skill": "playwright-automation-fill-in-form",
+        "kind": "broaden",
+        "selected": 140,
+        "missedDirect": 0
+      },
+      {
+        "skill": "playwright-automation-fill-in-form",
+        "kind": "narrow",
+        "selected": 77,
+        "missedDirect": 0
+      },
+      {
+        "skill": "playwright-automation-fill-in-form",
+        "kind": "body",
+        "selected": 77,
+        "missedDirect": 0
+      },
+      {
+        "skill": "playwright-automation-fill-in-form",
+        "kind": "tool",
+        "selected": 77,
+        "missedDirect": 0
+      },
+      {
+        "skill": "playwright-automation-fill-in-form",
+        "kind": "control",
+        "selected": 77,
+        "missedDirect": 0
+      },
+      {
+        "skill": "playwright-explore-website",
+        "kind": "broaden",
+        "selected": 154,
+        "missedDirect": 0
+      },
+      {
+        "skill": "playwright-explore-website",
+        "kind": "narrow",
+        "selected": 42,
+        "missedDirect": 0
+      },
+      {
+        "skill": "playwright-explore-website",
+        "kind": "body",
+        "selected": 42,
+        "missedDirect": 0
+      },
+      {
+        "skill": "playwright-explore-website",
+        "kind": "tool",
+        "selected": 42,
+        "missedDirect": 0
+      },
+      {
+        "skill": "playwright-explore-website",
+        "kind": "control",
+        "selected": 42,
+        "missedDirect": 0
+      },
+      {
+        "skill": "playwright-generate-test",
+        "kind": "broaden",
+        "selected": 133,
+        "missedDirect": 0
+      },
+      {
+        "skill": "playwright-generate-test",
+        "kind": "narrow",
+        "selected": 56,
+        "missedDirect": 0
+      },
+      {
+        "skill": "playwright-generate-test",
+        "kind": "body",
+        "selected": 56,
+        "missedDirect": 0
+      },
+      {
+        "skill": "playwright-generate-test",
+        "kind": "tool",
+        "selected": 56,
+        "missedDirect": 0
+      },
+      {
+        "skill": "playwright-generate-test",
+        "kind": "control",
+        "selected": 56,
+        "missedDirect": 0
+      },
+      {
+        "skill": "pytest-coverage",
+        "kind": "broaden",
+        "selected": 126,
+        "missedDirect": 0
+      },
+      {
+        "skill": "pytest-coverage",
+        "kind": "narrow",
+        "selected": 126,
+        "missedDirect": 0
+      },
+      {
+        "skill": "pytest-coverage",
+        "kind": "body",
+        "selected": 126,
+        "missedDirect": 0
+      },
+      {
+        "skill": "pytest-coverage",
+        "kind": "tool",
+        "selected": 126,
+        "missedDirect": 0
+      },
+      {
+        "skill": "pytest-coverage",
+        "kind": "control",
+        "selected": 126,
+        "missedDirect": 0
+      },
+      {
+        "skill": "python-pypi-package-builder",
+        "kind": "broaden",
+        "selected": 175,
+        "missedDirect": 0
+      },
+      {
+        "skill": "python-pypi-package-builder",
+        "kind": "narrow",
+        "selected": 175,
+        "missedDirect": 0
+      },
+      {
+        "skill": "python-pypi-package-builder",
+        "kind": "body",
+        "selected": 175,
+        "missedDirect": 0
+      },
+      {
+        "skill": "python-pypi-package-builder",
+        "kind": "tool",
+        "selected": 175,
+        "missedDirect": 0
+      },
+      {
+        "skill": "python-pypi-package-builder",
+        "kind": "control",
+        "selected": 175,
+        "missedDirect": 0
+      },
+      {
+        "skill": "multi-stage-dockerfile",
+        "kind": "broaden",
+        "selected": 161,
+        "missedDirect": 0
+      },
+      {
+        "skill": "multi-stage-dockerfile",
+        "kind": "narrow",
+        "selected": 126,
+        "missedDirect": 0
+      },
+      {
+        "skill": "multi-stage-dockerfile",
+        "kind": "body",
+        "selected": 126,
+        "missedDirect": 0
+      },
+      {
+        "skill": "multi-stage-dockerfile",
+        "kind": "tool",
+        "selected": 126,
+        "missedDirect": 0
+      },
+      {
+        "skill": "multi-stage-dockerfile",
+        "kind": "control",
+        "selected": 126,
+        "missedDirect": 0
+      },
+      {
+        "skill": "java-refactoring-extract-method",
+        "kind": "broaden",
+        "selected": 112,
+        "missedDirect": 0
+      },
+      {
+        "skill": "java-refactoring-extract-method",
+        "kind": "narrow",
+        "selected": 35,
+        "missedDirect": 0
+      },
+      {
+        "skill": "java-refactoring-extract-method",
+        "kind": "body",
+        "selected": 35,
+        "missedDirect": 0
+      },
+      {
+        "skill": "java-refactoring-extract-method",
+        "kind": "tool",
+        "selected": 35,
+        "missedDirect": 0
+      },
+      {
+        "skill": "java-refactoring-extract-method",
+        "kind": "control",
+        "selected": 35,
+        "missedDirect": 0
+      },
+      {
+        "skill": "java-refactoring-remove-parameter",
+        "kind": "broaden",
+        "selected": 112,
+        "missedDirect": 0
+      },
+      {
+        "skill": "java-refactoring-remove-parameter",
+        "kind": "narrow",
+        "selected": 35,
+        "missedDirect": 0
+      },
+      {
+        "skill": "java-refactoring-remove-parameter",
+        "kind": "body",
+        "selected": 35,
+        "missedDirect": 0
+      },
+      {
+        "skill": "java-refactoring-remove-parameter",
+        "kind": "tool",
+        "selected": 35,
+        "missedDirect": 0
+      },
+      {
+        "skill": "java-refactoring-remove-parameter",
+        "kind": "control",
+        "selected": 35,
+        "missedDirect": 0
+      },
+      {
+        "skill": "github-actions-efficiency",
+        "kind": "broaden",
+        "selected": 140,
+        "missedDirect": 0
+      },
+      {
+        "skill": "github-actions-efficiency",
+        "kind": "narrow",
+        "selected": 133,
+        "missedDirect": 0
+      },
+      {
+        "skill": "github-actions-efficiency",
+        "kind": "body",
+        "selected": 133,
+        "missedDirect": 0
+      },
+      {
+        "skill": "github-actions-efficiency",
+        "kind": "tool",
+        "selected": 133,
+        "missedDirect": 0
+      },
+      {
+        "skill": "github-actions-efficiency",
+        "kind": "control",
+        "selected": 133,
+        "missedDirect": 0
+      },
+      {
+        "skill": "api-breaking-change-detector",
+        "kind": "broaden",
+        "selected": 175,
+        "missedDirect": 0
+      },
+      {
+        "skill": "api-breaking-change-detector",
+        "kind": "narrow",
+        "selected": 175,
+        "missedDirect": 0
+      },
+      {
+        "skill": "api-breaking-change-detector",
+        "kind": "body",
+        "selected": 175,
+        "missedDirect": 0
+      },
+      {
+        "skill": "api-breaking-change-detector",
+        "kind": "tool",
+        "selected": 175,
+        "missedDirect": 0
+      },
+      {
+        "skill": "api-breaking-change-detector",
+        "kind": "control",
+        "selected": 175,
+        "missedDirect": 0
+      }
+    ]
+  }
+}

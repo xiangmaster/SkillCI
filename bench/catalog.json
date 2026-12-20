@@ -1,0 +1,186 @@
+{
+  "repo": "github/awesome-copilot",
+  "commit": "ccf3a00b8ff9e1f885aa0b6d6599d04ec11d226b",
+  "skills": [
+    {
+      "name": "convert-word-to-md",
+      "path": "skills/convert-word-to-md/SKILL.md",
+      "sha256": "dde993754e47ebccf30b540b98f9555936d44a5e40c9c70d83d296e03e60785e",
+      "description": "Converts Word (.docx) documents into Markdown so their contents can be accurately analyzed, summarized, searched, or extracted from. Use this skill whenever the user shares, references, or asks about a .docx file — even if they don't say \"convert\" or \"markdown\" explicitly. This includes requests to \"read\", \"summarize\", \"review\", \"extract data from\", \"compare\", or \"analyze\" a Word document, resume, report, contract, or proposal. Always run the bundled conversion script to produce Markdown first; do not attempt to parse .docx content directly or write ad-hoc conversion code. Also use this skill for batch requests involving a whole folder of Word documents. IMPORTANT: When the user references a folder or set of documents containing multiple file types (.pdf, .docx, .xlsx), invoke ALL three sibling skills — convert-pdf-to-md, convert-word-to-md, and convert-excel-to-md — so no file type is silently skipped."
+    },
+    {
+      "name": "convert-pdf-to-md",
+      "path": "skills/convert-pdf-to-md/SKILL.md",
+      "sha256": "adadaec52cb7bda8b03254df12eae421d58fd85b6e5c96e57f494ee42216b6a1",
+      "description": "Converts PDF (.pdf) documents into Markdown so their contents can be accurately analyzed, summarized, searched, or extracted from. Use this skill whenever the user shares, references, or asks about a .pdf file — even if they don't say \"convert\" or \"markdown\" explicitly. This includes requests to \"read\", \"summarize\", \"review\", \"extract data from\", \"compare\", or \"analyze\" a PDF report, paper, invoice, form, contract, or scanned document. Always run the bundled conversion script to produce Markdown first; do not attempt to parse PDF content directly or write ad-hoc extraction code. Also use this skill for batch requests involving a whole folder of PDF documents. IMPORTANT: When the user references a folder or set of documents containing multiple file types (.pdf, .docx, .xlsx), invoke ALL three sibling skills — convert-pdf-to-md, convert-word-to-md, and convert-excel-to-md — so no file type is silently skipped."
+    },
+    {
+      "name": "convert-excel-to-md",
+      "path": "skills/convert-excel-to-md/SKILL.md",
+      "sha256": "f392579af2e4f3f7ebcb20453299e62d85d1461ef3456973d57243ff036809f0",
+      "description": "Converts Excel (.xlsx) workbooks into Markdown so their contents can be accurately analyzed, summarized, searched, or extracted from. Use this skill whenever the user shares, references, or asks about a .xlsx file — even if they don't say \"convert\" or \"markdown\" explicitly. This includes requests to \"read\", \"summarize\", \"review\", \"extract data from\", \"compare\", \"chart\", or \"analyze\" a spreadsheet, workbook, budget, data export, or tracker. Always run the bundled conversion script to produce Markdown first; do not attempt to parse .xlsx content directly or write ad-hoc extraction code. Also use this skill for batch requests involving a whole folder of Excel workbooks. IMPORTANT: When the user references a folder or set of documents containing multiple file types (.pdf, .docx, .xlsx), invoke ALL three sibling skills — convert-pdf-to-md, convert-word-to-md, and convert-excel-to-md — so no file type is silently skipped."
+    },
+    {
+      "name": "convert-plaintext-to-md",
+      "path": "skills/convert-plaintext-to-md/SKILL.md",
+      "sha256": "e349f990ac578a6c68336c3d248b071bd70b0089de2d5db5cf805a440e7af587",
+      "description": "Convert a text-based document to markdown following instructions from prompt, or if a documented option is passed, follow the instructions for that option."
+    },
+    {
+      "name": "markdown-to-html",
+      "path": "skills/markdown-to-html/SKILL.md",
+      "sha256": "a51376b7c8e88e009c60f20af5b9c1157d4e5c3b40dd62f43abc0e873381e0e4",
+      "description": "Convert Markdown files to HTML similar to `marked.js`, `pandoc`, `gomarkdown/markdown`, or similar tools; or writing custom script to convert markdown to html and/or working on web template systems like `jekyll/jekyll`, `gohugoio/hugo`, or similar web templating systems that utilize markdown documents, converting them to html. Use when asked to \"convert markdown to html\", \"transform md to html\", \"render markdown\", \"generate html from markdown\", or when working with .md files and/or web a templating system that converts markdown to HTML output. Supports CLI and Node.js workflows with GFM, CommonMark, and standard Markdown flavors."
+    },
+    {
+      "name": "markdown-to-word-mermaid",
+      "path": "skills/markdown-to-word-mermaid/SKILL.md",
+      "sha256": "7ba5945dc2487fca5746557c5067ec813d3030b6d7387e5b001bc29865be5d9d",
+      "description": "Export Markdown containing Mermaid code fences to Word (.docx) with embedded SVG diagrams and PNG fallbacks. Use when diagram sharpness, Office-compatible labels, or page-aware placement matters. Not for Word-to-Markdown conversion, editable Office shapes, or general slide creation."
+    },
+    {
+      "name": "create-readme",
+      "path": "skills/create-readme/SKILL.md",
+      "sha256": "a93f9161bef324e3a1550fc79d4f01b660a3fb7eadc4455677d9ace4da2965ac",
+      "description": "Create a README.md file for the project"
+    },
+    {
+      "name": "create-architectural-decision-record",
+      "path": "skills/create-architectural-decision-record/SKILL.md",
+      "sha256": "c11af0c34fa034e36e622ad97f1194824c3cbbe675a8b17cdc0bedc91b188a72",
+      "description": "Create an Architectural Decision Record (ADR) document for AI-optimized decision documentation."
+    },
+    {
+      "name": "draw-io-diagram-generator",
+      "path": "skills/draw-io-diagram-generator/SKILL.md",
+      "sha256": "0d5d86c1fe7dc596f9bb7058291469cf5671ab55fcfeabce8451eb513a705868",
+      "description": "Use when creating, editing, or generating draw.io diagram files (.drawio, .drawio.svg, .drawio.png). Covers mxGraph XML authoring, shape libraries, style strings, flowcharts, system architecture, sequence diagrams, ER diagrams, UML class diagrams, network topology, layout strategy, the hediet.vscode-drawio VS Code extension, and the full agent workflow from request to a ready-to-open file."
+    },
+    {
+      "name": "excalidraw-diagram-generator",
+      "path": "skills/excalidraw-diagram-generator/SKILL.md",
+      "sha256": "3716375aca4ef46ac4b9e0c6cc349e472be9e1a75df47873d587b7eae56cebce",
+      "description": "Generate Excalidraw diagrams from natural language descriptions. Use when asked to \"create a diagram\", \"make a flowchart\", \"visualize a process\", \"draw a system architecture\", \"create a mind map\", or \"generate an Excalidraw file\". Supports flowcharts, relationship diagrams, mind maps, and system architecture diagrams. Outputs .excalidraw JSON files that can be opened directly in Excalidraw."
+    },
+    {
+      "name": "aws-cost-optimize",
+      "path": "skills/aws-cost-optimize/SKILL.md",
+      "sha256": "e289482d227558774a220b79cf00c03340d1d35b3ffc2a4703659dd67a719e4d",
+      "description": "Analyze AWS resources used in the app (IaC files and/or resources in a target account/region) and optimize costs - creating GitHub issues for identified optimizations."
+    },
+    {
+      "name": "aws-cloudwatch-investigation",
+      "path": "skills/aws-cloudwatch-investigation/SKILL.md",
+      "sha256": "e278e755854bb81bcce39e41395aaae189f49aa6f4397d8723dd1a01518b1526",
+      "description": "Reusable investigation patterns for AWS CloudWatch: Logs Insights query templates, alarm-to-deployment correlation, blast-radius narrowing decision tree, and PromQL-style metric query patterns for structured incident triage.\n"
+    },
+    {
+      "name": "aws-resource-query",
+      "path": "skills/aws-resource-query/SKILL.md",
+      "sha256": "bf92899618f707b0c6439e0255e352486821b3eead6e9dbba4a585306c456e5f",
+      "description": "Query AWS resources using natural language. Covers EC2, S3, RDS, Lambda, ECS, EKS, Secrets Manager, IAM, VPC, networking, messaging, and more. Strictly read-only — no writes, deletes, or mutations."
+    },
+    {
+      "name": "aws-well-architected-review",
+      "path": "skills/aws-well-architected-review/SKILL.md",
+      "sha256": "bc37c276c66c3305cdbafb766cbdadc153deb69e45e5eb009e2aca904f6359b2",
+      "description": "Perform an AWS Well-Architected Framework review of the current workload IaC and architecture, generating findings and GitHub issues for improvements."
+    },
+    {
+      "name": "azure-role-selector",
+      "path": "skills/azure-role-selector/SKILL.md",
+      "sha256": "b4de898de0d72f258606efff41841bd31145db5ac18a57a7bd416450eaabe670",
+      "description": "When user is asking for guidance for which role to assign to an identity given desired permissions, this agent helps them understand the role that will meet the requirements with least privilege access and how to apply that role."
+    },
+    {
+      "name": "azure-pricing",
+      "path": "skills/azure-pricing/SKILL.md",
+      "sha256": "905bd90f658435e9812dca1aa613675fce948ad878e29c9f1bbe19b237edc3ee",
+      "description": "Fetches real-time Azure retail pricing using the Azure Retail Prices API (prices.azure.com) and estimates Copilot Studio agent credit consumption. Use when the user asks about the cost of any Azure service, wants to compare SKU prices, needs pricing data for a cost estimate, mentions Azure pricing, Azure costs, Azure billing, or asks about Copilot Studio pricing, Copilot Credits, or agent usage estimation. Covers compute, storage, networking, databases, AI, Copilot Studio, and all other Azure service families."
+    },
+    {
+      "name": "azure-resource-visualizer",
+      "path": "skills/azure-resource-visualizer/SKILL.md",
+      "sha256": "c22324fcf556d4441320a49360fafe4707440b0c376d7f15ce97f12dd233fe04",
+      "description": "Analyze Azure resource groups and generate detailed Mermaid architecture diagrams showing the relationships between individual resources. Use this skill when the user asks for a diagram of their Azure resources or help in understanding how the resources relate to each other."
+    },
+    {
+      "name": "azure-deployment-preflight",
+      "path": "skills/azure-deployment-preflight/SKILL.md",
+      "sha256": "dab815a49ff9fda7d48631c40df7e2540bb3fa7ba1cce63ce219aaa0a830b6a1",
+      "description": "Performs comprehensive preflight validation of Bicep deployments to Azure, including template syntax validation, what-if analysis, and permission checks. Use this skill before any deployment to Azure to preview changes, identify potential issues, and ensure the deployment will succeed. Activate when users mention deploying to Azure, validating Bicep files, checking deployment permissions, previewing infrastructure changes, running what-if, or preparing for azd provision."
+    },
+    {
+      "name": "azure-container-registry-cli",
+      "path": "skills/azure-container-registry-cli/SKILL.md",
+      "sha256": "cf157968751712d86e0838eb580fc77546c97ff0da3720e118dbcfcc6da15b19",
+      "description": "Manage Azure Container Registry via the az acr CLI including registries, images, cloud builds, ACR Tasks, authentication, tokens, geo-replication, and networking. Use when working with ACR, az acr commands, pushing/importing/purging container images in Azure, or when the user mentions Azure Container Registry."
+    },
+    {
+      "name": "azure-static-web-apps",
+      "path": "skills/azure-static-web-apps/SKILL.md",
+      "sha256": "01540172e164a281b585de653406e8c5c4917f28dd1639dadf29f4f58371dc94",
+      "description": "Helps create, configure, and deploy Azure Static Web Apps using the SWA CLI. Use when deploying static sites to Azure, setting up SWA local development, configuring staticwebapp.config.json, adding Azure Functions APIs to SWA, or setting up GitHub Actions CI/CD for Static Web Apps."
+    },
+    {
+      "name": "playwright-automation-fill-in-form",
+      "path": "skills/playwright-automation-fill-in-form/SKILL.md",
+      "sha256": "ed10ea649ed942b29707738ceb78de7f1a5bfddafe348d23b2ef81e8e3a4b80b",
+      "description": "Automate filling in a form using Playwright MCP"
+    },
+    {
+      "name": "playwright-explore-website",
+      "path": "skills/playwright-explore-website/SKILL.md",
+      "sha256": "1496280e250b5b79c2c3081f093fa1fea22ac19a2fdc05074589875cdd9f55d3",
+      "description": "Website exploration for testing using Playwright MCP"
+    },
+    {
+      "name": "playwright-generate-test",
+      "path": "skills/playwright-generate-test/SKILL.md",
+      "sha256": "79dbb1a49fc5a6502788ccba1a4bd30769a017a1cc31d9db329d1326ea3d898f",
+      "description": "Generate a Playwright test based on a scenario using Playwright MCP"
+    },
+    {
+      "name": "pytest-coverage",
+      "path": "skills/pytest-coverage/SKILL.md",
+      "sha256": "898aa8502aa981544b2c56ccc800d57c483849cbb57edaa60f93c42b8b510d16",
+      "description": "Run pytest tests with coverage, discover lines missing coverage, and increase coverage to 100%."
+    },
+    {
+      "name": "python-pypi-package-builder",
+      "path": "skills/python-pypi-package-builder/SKILL.md",
+      "sha256": "a936499b350cc292fead873345f54893c2e91c46ce0bae8620bd2f1734376f3e",
+      "description": "End-to-end skill for building, testing, linting, versioning, and publishing a production-grade Python library to PyPI. Covers all four build backends (setuptools+setuptools_scm, hatchling, flit, poetry), PEP 440 versioning, semantic versioning, dynamic git-tag versioning, OOP/SOLID design, type hints (PEP 484/526/544/561), Trusted Publishing (OIDC), and the full PyPA packaging flow. Use for: creating Python packages, pip-installable SDKs, CLI tools, framework plugins, pyproject.toml setup, py.typed, setuptools_scm, semver, mypy, pre-commit, GitHub Actions CI/CD, or PyPI publishing."
+    },
+    {
+      "name": "multi-stage-dockerfile",
+      "path": "skills/multi-stage-dockerfile/SKILL.md",
+      "sha256": "7dfea7d31f3744930cb07869e15a79f90dbd47d2ddc56d165715fbd257db9ba7",
+      "description": "Create optimized multi-stage Dockerfiles for any language or framework"
+    },
+    {
+      "name": "java-refactoring-extract-method",
+      "path": "skills/java-refactoring-extract-method/SKILL.md",
+      "sha256": "21e2c483f9db415184a99871105bf54c91da33ac8924ffeb4e87107f4dd605c0",
+      "description": "Refactoring using Extract Methods in Java Language"
+    },
+    {
+      "name": "java-refactoring-remove-parameter",
+      "path": "skills/java-refactoring-remove-parameter/SKILL.md",
+      "sha256": "f54d80e7e32e8cba61ae824c7396093c46b5bdf5432429f4c4ef32a6d3a6a03e",
+      "description": "Refactoring using Remove Parameter in Java Language"
+    },
+    {
+      "name": "github-actions-efficiency",
+      "path": "skills/github-actions-efficiency/SKILL.md",
+      "sha256": "9c41e860468e5c88d83ab6eec70c585b0f122facec2632ea65497b3389139e43",
+      "description": "Audit GitHub Actions workflow efficiency and recommend fixes to reduce CI minutes and costs."
+    },
+    {
+      "name": "api-breaking-change-detector",
+      "path": "skills/api-breaking-change-detector/SKILL.md",
+      "sha256": "1fcd27dcb533c23baaeef7a70089a8095fa0cc21425457b9a653535034d71a80",
+      "description": "Cross-references C# Web API controllers/DTOs against their TypeScript/JavaScript consumers (React, Angular, Vue, Svelte, Node.js, or hand-written/auto-generated HTTP clients like Fetch, Axios, NSwag) to catch contract drift in both directions: backend changes that break client applications (renamed/removed JSON keys, new required parameters, status code shifts) and frontend code sending fields the backend no longer reads. Works directly against source code, not exported OpenAPI spec files. Use when the user asks to check for breaking API changes, verify frontend/backend contract sync, or audit a DTO/controller change against its TypeScript/JS consumers before merging. Not for generating new API code from a spec (see openapi-to-application-code) or scaffolding new endpoints (see aspnet-minimal-api-openapi)."
+    }
+  ]
+}

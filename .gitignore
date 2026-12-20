@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.skillci/
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
