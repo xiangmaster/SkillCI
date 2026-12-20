@@ -145,7 +145,13 @@ try {
       peak,
       batch.results.map((r) => [r.status, r.error, r.judgment]),
     )
-    for (const r of batch.results) if (r.error) console.log(r.id, r.events.map(e=>[e.type,e.detail]), r.hooks.map(h=>h.kind))
+    for (const r of batch.results)
+      if (r.error)
+        console.log(
+          r.id,
+          r.events.map((e) => [e.type, e.detail]),
+          r.hooks.map((h) => h.kind),
+        )
     assert.equal(peak, 2)
     assert.ok(batch.results.every((r) => r.status === 'passed'))
     assert.equal(t.judgment?.tokens, 23)

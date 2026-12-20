@@ -10,4 +10,4 @@ git apply /path/to/skills-evals-opencode.patch
 npm test
 ```
 
-Local proposal only. No upstream submission. The installed dependency is unchanged. See LICENSE.skills-evals.
+Submitted as [upstream PR #1](https://github.com/ahnafyy/skills-evals/pull/1). The installed dependency is unchanged. See LICENSE.skills-evals.

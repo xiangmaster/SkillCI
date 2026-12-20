@@ -7,7 +7,7 @@ button[aria-pressed=true]{color:white;background:#5042c5;border-color:#5042c5}
 #tasks,.flow,section{display:flex;flex-wrap:wrap;gap:8px;align-items:center}section{justify-content:space-between;margin-top:18px}
 .flow{padding:13px 0;border-bottom:1px solid #e1e5ef}code{padding:4px 8px;background:#f1efff;border-radius:5px;font-size:13px}em{color:#a12c18;font-style:normal;font-weight:650}
 .flow small{margin-left:auto}details{margin:14px 0}summary{cursor:pointer;color:#5042c5}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:8px 4px;border-bottom:1px solid #e1e5ef}td:first-child,th:first-child{text-align:left}tr:last-child td{color:#5042c5;font-weight:650}th{color:#536078;font-size:13px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:8px 4px;border-bottom:1px solid #e1e5ef}td:first-child,th:first-child{text-align:left}table:first-of-type tr:last-child td{color:#5042c5;font-weight:650}th{color:#536078;font-size:13px}
 @media(max-width:620px){body{font-size:14px}main{margin-top:14px}.flow small{width:100%}button{padding:6px 8px}td,th{padding:7px 1px;font-size:13px}}
 </style>
 <main>
@@ -22,9 +22,14 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,t
 <table><thead><tr><th>策略</th><th>执行次数</th><th>Tokens</th><th>节省</th><th>检出</th></tr></thead><tbody></tbody></table>
 <p>实际跑完全量 32 次。其余三行按执行轨迹回放，已计入首轮完整基线。增量保留日志任务和负例，自适应对稳定任务仅取前两对。</p>
 <small>检出分母为本例全量发现的 1 项疑似回归。节省比例只适用于此样本，不能推断其他项目的召回率或实际费用。此页只读，切换任务不会调用模型。</small>
+<h2>单字段回退能恢复路由吗？</h2>
+<p>另取 8 条任务，每个版本各跑 4 次。候选版同时修改了描述和正文，回退版只恢复描述。下表按路由和产物同时通过计数。</p>
+<table><thead><tr><th>任务</th><th>基线</th><th>候选</th><th>回退</th></tr></thead><tbody id="diagnosis"></tbody></table>
+<p>96 次执行的产物全部正确。候选版漏加载 21 次，回退后漏加载 0 次。6 条预设受影响任务均检出，2 条对照任务均稳定通过。</p>
+<small>这两组实验使用人工构造的描述变更。每项仅重复 4 次，回退结果提供定位线索，无法证明唯一因果关系。</small>
 </main>
 <script>
-const {study,trials,before,after}=/*DATA*/
+const {study,trials,before,after,diagnosis}=/*DATA*/
 const get=id=>document.getElementById(id)
 const add=(parent,tag,text)=>{const node=document.createElement(tag);node.textContent=text;parent.append(node);return node}
 get('before').textContent='旧版　'+before
@@ -51,5 +56,14 @@ show()
 for(const s of study.strategies){
 const row=add(document.querySelector('tbody'),'tr','')
 for(const v of [s.name,s.count,s.tokens.toLocaleString('en-US'),s.saved+'%',s.found.length+'/1'])add(row,'td',v)
+}
+const titles={amount:'发票金额',currency:'发票币种',invoice:'发票编号',city:'城市（对照）',waybill:'运单编号',recipient:'签收人',status:'配送状态',color:'颜色（对照）'}
+for(const t of diagnosis){
+const tr=add(get('diagnosis'),'tr','')
+add(tr,'td',titles[t.task.split('/')[1]])
+for(const k of ['base','head','rollback']){
+const cell=add(tr,'td',t[k].passed+'/4')
+if(t[k].passed<4)cell.style.color='#a12c18'
+}
 }
 </script></html>

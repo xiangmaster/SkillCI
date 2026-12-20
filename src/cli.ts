@@ -6,6 +6,8 @@ import { decide } from './sampling.ts'
 const [command, ...args] = process.argv.slice(2)
 const entries = new Map([
   ['init', 'src/config.ts'],
+  ['diagnose', 'src/diagnose.ts'],
+  ['findings', 'src/findings.ts'],
   ['bench', 'src/benchmark.ts'],
   ['check', 'src/check.ts'],
   ['diff', 'src/impact.ts'],
@@ -90,7 +92,7 @@ else if (entries.has(command)) {
   child.once('close', (code) => (process.exitCode = code ?? 1))
 } else {
   console.log(
-    'npm run skillci -- init | projects | bench | check [目录] | studio | demo | diff --base main --head HEAD | test 模型 [--project ID] | compare BASE.json HEAD.json | report RUN.json',
+    'npm run skillci -- init | projects | bench | diagnose RUN BASE.json HEAD.json SKILL --allow N | findings [file] | check [目录] | studio | demo | diff --base main --head HEAD | test 模型 [--project ID] | compare BASE.json HEAD.json | report RUN.json',
   )
   if (command && !['help', '--help', '-h'].includes(command))
     process.exitCode = 2

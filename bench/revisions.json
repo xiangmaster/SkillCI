@@ -1,0 +1,59 @@
+[
+  {
+    "repo": "github/awesome-copilot",
+    "base": "4670d47c22f9da99038ceb7039e4572c344a77c8",
+    "head": "78e0b5a91662a97b6355ab3921a8678ff032b7ac",
+    "path": "skills/azure-role-selector/SKILL.md",
+    "baseHash": "c8316f4a35bf722f38c0b2edda2ca176431fd8e60c00d0a99ef04b433f2622b0",
+    "headHash": "b4de898de0d72f258606efff41841bd31145db5ac18a57a7bd416450eaabe670",
+    "before": 2,
+    "after": 2,
+    "fields": {
+      "skills/azure-role-selector/SKILL.md": [
+        "instructions"
+      ]
+    },
+    "affected": [
+      "azure-role-selector",
+      "webapp-testing"
+    ],
+    "fallback": false,
+    "missing": []
+  },
+  {
+    "repo": "obra/superpowers",
+    "base": "3fb75974186ea7fada621d8ab77b3b02169baf57",
+    "head": "b9e75dddec7a384f42ce08532ec17bb1ef5d9459",
+    "path": "skills/test-driven-development/SKILL.md",
+    "baseHash": "601c313fdd72a02bceeb93a1d138de4dd3aa27a5fdb2c0e57d55d72278002bb5",
+    "headHash": "bf1b8216e523851a411e91d429a7c1c2a173e79d88957bc78e348218d50edd54",
+    "before": 14,
+    "after": 14,
+    "fields": {
+      "skills/test-driven-development/SKILL.md": [
+        "instructions"
+      ]
+    },
+    "affected": [
+      "test-driven-development",
+      "brainstorming",
+      "dispatching-parallel-agents",
+      "executing-plans",
+      "finishing-a-development-branch",
+      "receiving-code-review",
+      "requesting-code-review",
+      "subagent-driven-development",
+      "systematic-debugging",
+      "using-git-worktrees",
+      "using-superpowers",
+      "verification-before-completion",
+      "writing-plans",
+      "writing-skills"
+    ],
+    "fallback": true,
+    "missing": [
+      "skills/using-superpowers/references/claude-code-tools.md",
+      "skills/using-superpowers/references/copilot-tools.md"
+    ]
+  }
+]

@@ -1,18 +1,16 @@
 # SkillCI · Continuous Integration for Agent Skills
 
-SkillCI 是面向企业 Agent 平台团队和开源 Skill 维护者的开发、测试与发布质量保障工具链。它在本地比较两版执行，并为 Pull Request 提供静态影响分析。核心问题有三个。
+[![CI](https://github.com/xiangmaster/SkillCI/actions/workflows/skillci.yml/badge.svg)](https://github.com/xiangmaster/SkillCI/actions/workflows/skillci.yml) · [MIT](LICENSE) · [English](README.en.md)
 
-1. 这次修改可能影响哪些 Skill，应该重跑哪些任务？
-2. 在相同条件下，Agent 选对 Skill、完成任务的能力有无下降？成本变化多少？
-3. 如果行为退化，回退哪项修改能让任务恢复？
+SkillCI 用 OpenCode SDK 和插件记录 Agent 如何加载 Skill、调用工具和修改文件。你可以先运行基线，编辑 Skill，再查看哪些任务需要复测、哪一步发生变化，以及回退描述能否恢复行为。
 
-**本地 MVP 已支持配对评测和轨迹对比。** 模型自主评测与固定响应协议验证分开运行。首次真实基线使用 OpenCode 1.19.0 和 DeepSeek V4 Flash。4 个自建任务路由与产物均通过，共 57,546 tokens、16.19 秒。另有三次中止的调试记录共 107,307 tokens。计数来自 OpenCode 已完成步骤，不等于账单。[技术方案](docs/TECHNICAL-DESIGN.md) · [开发计划](PLAN.md)
+**真实案例**　新增 96 次真实模型执行中，所有答案都正确，但候选版本有 21 次跳过目标 Skill。只回退描述后，路由从 11/32 恢复到 32/32。[查看三组实验与 SQLite 续跑](docs/DIAGNOSIS.md)
 
 ## 快速体验
 
-解压后直接打开 [真实评测案例](public/experiment.html)，切换任务和配对轮次。32 次真实执行的产物全部正确，但候选版本有 4 次漏加载。对同批轨迹做策略回放，增量加自适应从 451,783 tokens 降到 194,263 tokens。此次仅包含一个人工构造的回归，详见 [实验口径与限制](docs/BENCHMARK.md)。
+解压后直接打开 [真实评测案例](public/experiment.html)，切换任务和配对轮次。首组 32 次真实执行的产物全部正确，但候选版本有 4 次漏加载。对同批轨迹做策略回放，增量加自适应从 451,783 tokens 降到 194,263 tokens。此次仅包含一个人工构造的回归，详见 [实验口径与限制](docs/BENCHMARK.md)。
 
-使用 Node.js 24.5+，执行 `npm ci` 后运行 `npm run dev` 启动工作台，或 `npm run bench` 离线复算。实际 Agent 执行需要 OpenCode。[English guide](README.en.md) · [本地上游补丁](patches/README.md)
+使用 Node.js 24.5+，执行 `npm ci` 后运行 `npm run dev` 启动工作台，或 `npm run bench` 离线复算。实际 Agent 执行需要 OpenCode。[English guide](README.en.md) · [上游 PR](https://github.com/ahnafyy/skills-evals/pull/1)
 
 ## MVP · 首次使用
 
@@ -83,7 +81,7 @@ npm run dev
 | `npm test` | 本地测试，不调用外部模型 |
 | `npm run build` | 类型检查和页面构建，API 需开发服务 |
 
-skillci.yaml 设定静态扫描根目录、单次执行超时与步骤数，默认 120 秒和 8 步。工作台支持独立 SKILL.md 项目，命令行未指定项目时使用内置样例。尚未发布全局 CLI 或 GitHub Action。仓库含本地复合 Action 定义，尚未经过托管运行器验证。
+skillci.yaml 设定静态扫描根目录、单次执行超时与步骤数，默认 120 秒和 8 步。工作台支持独立 SKILL.md 项目，命令行未指定项目时使用内置样例。尚未发布全局 CLI 或 GitHub Action。仓库包含复合 Action 定义，项目工作流已在 GitHub 托管 Linux 运行器上通过 Docker 验收。
 
 ## 后续设计示例（以下命令和数据仅供设计讨论）
 
