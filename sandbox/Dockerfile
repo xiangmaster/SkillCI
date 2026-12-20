@@ -1,4 +1,5 @@
 FROM node:24-bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends git ripgrep ca-certificates && apt-get clean
 WORKDIR /opt/skillci
 ARG TARGETARCH
 RUN case "$TARGETARCH" in amd64) arch=x64 ;; arm64) arch=arm64 ;; *) exit 1 ;; esac \
