@@ -1,5 +1,7 @@
 # SkillCI
 
+Run `npm ci` and `node plugin/install.mjs examples/triage`, then open OpenCode in `examples/triage` and run `/skillci demo` followed by `/skillci diagnose`. The host chat may incur model charges. Run `node plugin/verify.mjs` from the repository root for an entirely scripted local provider. [Plugin guide](plugin/README.md) · [Upstream fixes](patches/README.md)
+
 A local regression workbench for OpenCode skills. Compare skill loading, tool calls, outputs and file changes across revisions.
 
 Run `npm run skillci -- findings` to inspect 96 additional real executions. All outputs passed, while restoring only the description recovered routing from 11/32 to 32/32. These are synthetic mutations. See [diagnosis and SQLite checkpoints](docs/DIAGNOSIS.md).

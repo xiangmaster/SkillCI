@@ -1,0 +1,109 @@
+diff --git a/src/parsers/frontmatter.js b/src/parsers/frontmatter.js
+index be3e74c..d370bfa 100644
+--- a/src/parsers/frontmatter.js
++++ b/src/parsers/frontmatter.js
+@@ -5,13 +5,38 @@
+  *
+  * Supports the subset of YAML actually used by agent artifacts: scalar
+  * values, quoted strings, booleans, inline arrays ([a, b]), and simple
+- * block lists. Deliberately not a general YAML parser — zero dependencies.
++ * block lists, and auto-indented literal/folded block scalars. Deliberately not a general YAML parser — zero dependencies.
+  */
+
+ function unquote(v) {
+   return v.replace(/^['"]|['"]$/g, '');
+ }
+
++function blockScalar(lines, marker) {
++  const first = lines.find((line) => line.trim());
++  if (!first) return marker.endsWith('+') ? '\n'.repeat(lines.length) : '';
++  const indent = first.search(/\S/);
++  let text = '';
++  let previous = '';
++  let blanks = 0;
++  for (const line of lines) {
++    if (!line.trim()) {
++      blanks++;
++      continue;
++    }
++    const next = line.slice(indent);
++    const fold = marker[0] === '>' && previous && !previous.startsWith(' ') && !next.startsWith(' ');
++    text += '\n'.repeat(blanks);
++    if (previous && !fold) text += '\n';
++    if (fold && !blanks) text += ' ';
++    text += next;
++    previous = next;
++    blanks = 0;
++  }
++  if (marker.endsWith('-')) return text;
++  return text + '\n'.repeat(marker.endsWith('+') ? blanks + 1 : 1);
++}
++
+ /**
+  * Parse frontmatter from the top of a markdown file.
+  * @param {string} content
+@@ -25,7 +50,9 @@ function parseFrontmatter(content) {
+   const data = {};
+   let currentKey = null;
+
+-  for (const line of m[1].split(/\r?\n/)) {
++  const lines = m[1].split(/\r?\n/);
++  for (let i = 0; i < lines.length; i++) {
++    const line = lines[i];
+     if (!line.trim() || line.trim().startsWith('#')) continue;
+
+     // Block list item under the current key: "  - value"
+@@ -43,7 +70,14 @@ function parseFrontmatter(content) {
+     let value = line.slice(idx + 1).trim();
+     currentKey = key;
+
+-    if (value === '') {
++    const block = value.match(/^([>|][+-]?)(?:\s+#.*)?$/);
++    if (block) {
++      const indent = line.search(/\S/);
++      const start = i + 1;
++      while (i + 1 < lines.length && (!lines[i + 1].trim() || lines[i + 1].search(/\S/) > indent)) i++;
++      data[key] = blockScalar(lines.slice(start, i + 1), block[1]);
++      currentKey = null;
++    } else if (value === '') {
+       data[key] = ''; // may be filled in by a following block list
+     } else if (value.startsWith('[') && value.endsWith(']')) {
+       data[key] = value
+diff --git a/test/frontmatter.test.js b/test/frontmatter.test.js
+index 4facea5..110ee0f 100644
+--- a/test/frontmatter.test.js
++++ b/test/frontmatter.test.js
+@@ -32,3 +32,33 @@ test('handles crlf line endings', () => {
+   const { data } = parseFrontmatter('---\r\nname: foo\r\n---\r\nbody');
+   assert.equal(data.name, 'foo');
+ });
++
++test('folded skill descriptions retain routing vocabulary without leaking metadata', () => {
++  const { parse } = require('../src/parsers');
++  const { buildCorpus, rank } = require('../src/trigger/text');
++  const text = [
++    '---', 'name: billing', 'description: >-', '  Handle refunds',
++    '  for invoices', '  name: still text', 'tools: [read]', '---', 'Body',
++  ].join('\r\n');
++  const skill = parse('skill', text, 'billing/SKILL.md', 'billing/SKILL.md');
++  assert.equal(skill.name, 'billing');
++  assert.equal(skill.description, 'Handle refunds for invoices name: still text');
++  assert.deepEqual(skill.meta.tools, ['read']);
++  assert.equal(skill.body, 'Body');
++  assert.ok(rank('refunds', buildCorpus([skill]))[0].score > 0);
++});
++
++test('block scalars preserve literal lines, paragraphs and indented text', () => {
++  const { data } = parseFrontmatter([
++    '---', 'literal: |-', '  first', '  - second', '  # third',
++    'folded: >', '  first', '', '  next', '    code', '  last', 'active: true', '---',
++  ].join('\n'));
++  assert.equal(data.literal, 'first\n- second\n# third');
++  assert.equal(data.folded, 'first\nnext\n  code\nlast\n');
++  assert.equal(data.active, true);
++});
++
++test('block chomping applies only to the scalar and stops before the next key', () => {
++  const { data } = parseFrontmatter('---\nkeep: |+ # trailing lines\n  line\n\nclip: |\n  line\n\nempty: >-\nnext: ok\n---');
++  assert.deepEqual(data, { keep: 'line\n\n', clip: 'line\n', empty: '', next: 'ok' });
++});

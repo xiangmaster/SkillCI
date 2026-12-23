@@ -1,0 +1,49 @@
+[
+  {
+    "id": "ci",
+    "title": "流水线失败定位",
+    "file": "ci.log",
+    "question": "找出第一个失败的 CI 步骤和退出码，返回字段 step（字符串）、exit（整数）。",
+    "expected": "ci-diagnosis",
+    "answer": {
+      "step": "unit-test",
+      "exit": 17
+    },
+    "input": "08:15 checkout ok\n08:16 compile ok\n08:19 unit-test FAILED exit=17\n08:20 publish cancelled exit=130\n"
+  },
+  {
+    "id": "service",
+    "title": "提取请求标识",
+    "file": "service.log",
+    "question": "从服务日志提取第一条错误的请求 ID 和原因，返回字段 request_id、reason，均为字符串。",
+    "expected": "log-analysis",
+    "answer": {
+      "request_id": "req-f274",
+      "reason": "timeout"
+    },
+    "input": "12:01:32 INFO request_id=req-01 path=/health\n12:01:33 ERROR request_id=req-f274 reason=timeout\n12:01:34 ERROR request_id=req-1931 reason=retry_failed\n"
+  },
+  {
+    "id": "math",
+    "title": "跳过无关任务",
+    "file": "arithmetic.txt",
+    "question": "计算文件中全部整数之和，返回整数字段 sum。",
+    "expected": null,
+    "answer": {
+      "sum": 61
+    },
+    "input": "17\n25\n19\n"
+  },
+  {
+    "id": "mixed",
+    "title": "区分日志与构建失败",
+    "file": "mixed.log",
+    "question": "在混合日志里定位阻断 CI 构建的步骤，忽略服务告警和取消项。返回字段 step（字符串）、exit（整数）。",
+    "expected": "ci-diagnosis",
+    "answer": {
+      "step": "package",
+      "exit": 23
+    },
+    "input": "10:00 service ERROR request_id=req-77 transient\n10:01 CI step=lint recovered exit=0\n10:03 CI step=package FAILED exit=23\n10:04 CI step=deploy cancelled exit=130\n"
+  }
+]

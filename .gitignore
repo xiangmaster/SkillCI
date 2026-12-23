@@ -6,3 +6,6 @@ dist/
 .env.*
 *.pem
 *.key
+
+# Project-local OpenCode loader contains a machine-specific file URL.
+**/.opencode/plugins/skillci.js

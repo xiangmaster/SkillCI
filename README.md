@@ -6,6 +6,19 @@ SkillCI 用 OpenCode SDK 和插件记录 Agent 如何加载 Skill、调用工具
 
 **真实案例**　新增 96 次真实模型执行中，所有答案都正确，但候选版本有 21 次跳过目标 Skill。只回退描述后，路由从 11/32 恢复到 32/32。[查看三组实验与 SQLite 续跑](docs/DIAGNOSIS.md)
 
+## 在 OpenCode 中使用
+
+安装 Node.js 24.5+ 和 OpenCode 后，在仓库根目录执行以下命令。
+
+```sh
+npm ci
+node plugin/install.mjs examples/triage
+cd examples/triage
+opencode
+```
+
+输入 `/skillci demo`，再用 `/skillci diagnose` 查看为什么输出正确的任务仍然失败。评测用脚本模拟模型，宿主会话按当前模型配置计费。完全本地的端到端验证可在仓库根目录运行 `node plugin/verify.mjs`。[插件安装与真实评测](plugin/README.md) · [上游贡献与复现](patches/README.md)
+
 ## 快速体验
 
 解压后直接打开 [真实评测案例](public/experiment.html)，切换任务和配对轮次。首组 32 次真实执行的产物全部正确，但候选版本有 4 次漏加载。对同批轨迹做策略回放，增量加自适应从 451,783 tokens 降到 194,263 tokens。此次仅包含一个人工构造的回归，详见 [实验口径与限制](docs/BENCHMARK.md)。

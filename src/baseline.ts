@@ -239,6 +239,8 @@ export async function runBatch(
       'NO_PROXY',
     ])
       if (process.env[k]) env[k] = process.env[k]
+    if (new URL(conn.endpoint).hostname === '127.0.0.1')
+      env.NO_PROXY = '127.0.0.1,localhost'
     t.started = Date.now()
     t.status = 'running'
     const emit = () => {
